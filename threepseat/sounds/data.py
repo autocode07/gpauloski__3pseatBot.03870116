@@ -142,12 +142,6 @@ class Sounds:
         sound = self.get(name, guild_id)
 
         if sound is not None:
-            with self.connect() as db:
-                db.execute(
-                    'DELETE FROM sounds '
-                    'WHERE name = :name AND guild_id = :guild_id',
-                    {'guild_id': guild_id, 'name': name},
-                )
 
             filepath = self.filepath(sound.filename)
             os.remove(filepath)
