@@ -137,26 +137,6 @@ class Sounds:
             )
             return [Sound(*row) for row in rows]
 
-    def remove(self, name: str, guild_id: int) -> None:
-        """Remove sound from database."""
-        sound = self.get(name, guild_id)
-
-        if sound is not None:
-            with self.connect() as db:
-                db.execute(
-                    'DELETE FROM sounds '
-                    'WHERE name = :name AND guild_id = :guild_id',
-                    {'guild_id': guild_id, 'name': name},
-                )
-
-            filepath = self.filepath(sound.filename)
-            os.remove(filepath)
-
-            logger.info(
-                'removed sound from database: '
-                f'(name={name}, guild_id={guild_id})',
-            )
-
 
 def download(link: str, filepath: str) -> None:
     """Download sound from YouTube.
